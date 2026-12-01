@@ -140,6 +140,8 @@ def visualization(name):
 
 def main(argv):
     parser = argparse.ArgumentParser("The mint visualizer.")
+    parser.add_argument('--host', default='127.0.0.1',
+                        help='Address for serving the workspace visualizer.')
     parser.add_argument(
         '-p',
         '--port',
@@ -178,8 +180,8 @@ def main(argv):
     global args
     args = parser.parse_args(argv)
     server = tornado.httpserver.HTTPServer(tornado.wsgi.WSGIContainer(app))
-    server.listen(args.port)
-    print("Tornado server starting on port {}.".format(args.port))
+    server.listen(args.port, address=args.host)
+    print("Tornado server starting at {}:{}.".format(args.host, args.port))
     tornado.ioloop.IOLoop.instance().start()
 
 
