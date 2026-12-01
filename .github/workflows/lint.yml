@@ -11,12 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v1
+        uses: actions/setup-python@0f07f7f756721ebd886c2462646a35f78a8bc4de # v1
         with:
           python-version: 3.x
           architecture: x64
       - name: Checkout PyTorch
-        uses: actions/checkout@v1
+        uses: actions/checkout@50fbc622fc4ef5163becd7fab6573eac35f8462e # v1
       - name: Ensure consistent CircleCI YAML config
         run: |
           pip install -r requirements.txt
@@ -47,12 +47,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v1
+        uses: actions/setup-python@0f07f7f756721ebd886c2462646a35f78a8bc4de # v1
         with:
           python-version: 3.x
           architecture: x64
       - name: Fetch PyTorch
-        uses: actions/checkout@v1
+        uses: actions/checkout@50fbc622fc4ef5163becd7fab6573eac35f8462e # v1
       - name: Checkout PR tip
         run: |
           set -eux
@@ -71,7 +71,7 @@ jobs:
           flake8 --exit-zero > ${GITHUB_WORKSPACE}/flake8-output.txt
           cat ${GITHUB_WORKSPACE}/flake8-output.txt
       - name: Add annotations
-        uses: pytorch/add-annotations-github-action@master
+        uses: pytorch/add-annotations-github-action@8436d20d95a47566529672c4cb464770a1ec0b49 # master
         with:
           check_name: 'flake8-py3'
           linter_output_path: 'flake8-output.txt'
@@ -85,12 +85,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v1
+        uses: actions/setup-python@0f07f7f756721ebd886c2462646a35f78a8bc4de # v1
         with:
           python-version: 3.x
           architecture: x64
       - name: Checkout PyTorch
-        uses: actions/checkout@v1
+        uses: actions/checkout@50fbc622fc4ef5163becd7fab6573eac35f8462e # v1
       - name: Checkout PR tip
         run: |
           set -eux
@@ -166,7 +166,7 @@ jobs:
 
           cat ${GITHUB_WORKSPACE}/clang-tidy-output.txt
       - name: Add annotations
-        uses: suo/add-annotations-github-action@master
+        uses: suo/add-annotations-github-action@8436d20d95a47566529672c4cb464770a1ec0b49 # master
         with:
           check_name: 'clang-tidy'
           linter_output_path: 'clang-tidy-output.txt'
@@ -179,12 +179,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v1
+        uses: actions/setup-python@0f07f7f756721ebd886c2462646a35f78a8bc4de # v1
         with:
           python-version: 3.x
           architecture: x64
       - name: Fetch PyTorch
-        uses: actions/checkout@v1
+        uses: actions/checkout@50fbc622fc4ef5163becd7fab6573eac35f8462e # v1
       - name: Checkout PR tip
         run: |
           set -eux

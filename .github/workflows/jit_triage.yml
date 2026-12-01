@@ -8,7 +8,7 @@ jobs:
   welcome:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/github-script@v2
+      - uses: actions/github-script@4aed96e0ba636e3df2423e6887c9a83ef8522d6d # v2
         with:
           github-token: ${{secrets.GITHUB_TOKEN}}
           script: |
